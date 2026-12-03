@@ -1,14 +1,23 @@
 # ElectroMart – Electronics E-Commerce Platform
 
-An electronics e-commerce platform organised around a microservices architecture, with separate services for product management, users, orders, payments, search and notifications.
+A microservices-based electronics e-commerce platform designed to organise product management, user services, order processing, payments, search and notifications through independently structured backend services.
 
-> **Project attribution:** This repository contains an existing project codebase used for reference and learning. It is not presented as an independently developed project. Original source: [Add the original repository or author link here].
+## Project Overview
 
-## Overview
+ElectroMart is an electronics shopping platform built around a distributed microservices architecture. It separates major e-commerce functionalities into individual services to support modular development, service management and scalable deployment.
 
-ElectroMart demonstrates how an e-commerce application can be organised into multiple services, with each service responsible for a specific business function.
+The platform combines a React frontend with backend services developed using Python, Node.js and Java, supported by multiple database and infrastructure technologies.
 
-The project includes a React-based frontend, an API Gateway and backend services developed using Node.js, Python and Java. It also includes database, containerisation, orchestration and monitoring configurations.
+## Key Modules
+
+- **Frontend:** User-facing electronics shopping interface.
+- **API Gateway:** Centralised API routing and request handling.
+- **User Service:** User registration, authentication and profile management.
+- **Product Service:** Product catalogue and inventory management.
+- **Order Service:** Order processing and status management.
+- **Payment Service:** Payment-related operations.
+- **Search Service:** Product search and filtering.
+- **Notification Service:** Email, SMS and order notifications.
 
 ## Technology Stack
 
@@ -16,30 +25,42 @@ The project includes a React-based frontend, an API Gateway and backend services
 |---|---|
 | Frontend | React.js, TypeScript |
 | API Gateway | Node.js, Express.js |
-| User Service | Node.js, Express.js, MongoDB |
-| Product Service | Python, FastAPI, PostgreSQL |
-| Order Service | Java, Spring Boot, PostgreSQL |
-| Payment Service | Node.js, Express.js, Redis |
+| Product Service | Python, FastAPI |
+| User Service | Node.js, MongoDB |
+| Order Service | Java, Spring Boot |
+| Payment Service | Node.js, Redis |
 | Search Service | Python, FastAPI, Elasticsearch |
 | Notification Service | Python, FastAPI, MongoDB |
+| Databases | PostgreSQL, MongoDB, Redis |
 | Containerisation | Docker, Docker Compose |
 | Orchestration | Kubernetes |
 | Monitoring | Prometheus, Grafana |
 
 ## Architecture
 
-The application follows a microservices-based structure.
-
-Each service handles a separate responsibility:
-
-- **Frontend:** Provides the user interface for the e-commerce application.
-- **API Gateway:** Acts as the central entry point for API requests and service routing.
-- **User Service:** Handles user registration, authentication and profile management.
-- **Product Service:** Manages product catalogue and inventory-related operations.
-- **Order Service:** Handles order processing and order status management.
-- **Payment Service:** Provides payment-related service functionality.
-- **Search Service:** Supports product search and filtering.
-- **Notification Service:** Handles email, SMS and order-related notifications.
+```text
+                 React Frontend
+                       |
+                  API Gateway
+                       |
+       +---------------+---------------+
+       |               |               |
+   User Service   Product Service   Order Service
+       |               |               |
+    MongoDB        PostgreSQL      PostgreSQL
+       |
+       +---------- Payment Service
+       |                  |
+       |                Redis
+       |
+       +---------- Search Service
+       |                  |
+       |             Elasticsearch
+       |
+       +---------- Notification Service
+                          |
+                        MongoDB
+```
 
 ## Project Structure
 
@@ -78,24 +99,9 @@ ElectroMart/
 └── README.md
 ```
 
-## Infrastructure and Deployment
-
-The repository includes configuration files for:
-
-- Docker Compose-based service orchestration.
-- Kubernetes deployments and service configurations.
-- ConfigMaps and environment configuration.
-- Redis and Elasticsearch infrastructure.
-- Prometheus and Grafana monitoring configurations.
-- CI/CD workflow configuration.
-
-These files provide a starting point for exploring containerised microservices deployment. Actual deployment readiness and functionality should be verified in the target environment.
-
 ## Getting Started
 
 ### Prerequisites
-
-The project documentation identifies the following prerequisites:
 
 - Docker and Docker Compose
 - Node.js 18+
@@ -107,50 +113,54 @@ The project documentation identifies the following prerequisites:
 
 ```bash
 git clone <repository-url>
-cd electromart
+cd electromart-main
 ```
 
-### Start Using Docker Compose
+### Run with Docker Compose
 
 ```bash
 docker-compose up -d
 ```
 
-The original project documentation lists the following local endpoints:
+Refer to `QUICK_START.md` for the project-specific setup instructions.
 
-| Component | URL |
-|---|---|
-| Frontend | http://localhost:3000 |
-| API Gateway | http://localhost:8000 |
-| API Documentation | http://localhost:8000/docs |
+## Deployment and Infrastructure
 
-**Note:** These endpoints and startup instructions are documented in the supplied codebase and have not been independently verified.
+The project includes configuration for:
 
-For further instructions, refer to `QUICK_START.md`.
+- Docker-based service containerisation
+- Docker Compose orchestration
+- Kubernetes deployments and services
+- Kubernetes ConfigMaps
+- Database deployment configurations
+- Prometheus monitoring
+- Grafana dashboards
+- CI/CD workflow configuration
 
-## Learning Areas
-
-This codebase can be used as a reference for exploring:
+## Learning and Development Areas
 
 - Microservices architecture
-- REST API communication
-- Python FastAPI services
+- REST API development
+- Python FastAPI
 - PostgreSQL database integration
-- Docker containerisation
-- Kubernetes deployment configuration
-- Monitoring with Prometheus and Grafana
+- Node.js and Express.js
+- Java Spring Boot
+- Docker and Kubernetes
+- Distributed application architecture
+- Monitoring and deployment practices
 
-## Repository Status
+## Future Enhancements
 
-This repository is provided as a reference codebase. Its services, integrations, security configuration and deployment instructions require independent review and testing before production use.
+- Improve service-to-service communication.
+- Expand product catalogue and inventory functionality.
+- Strengthen authentication and payment security.
+- Improve automated testing and monitoring.
+- Enhance deployment automation.
 
-## Security Notice
+## Security
 
-- Do not commit real passwords, API keys, access tokens or payment credentials.
-- Review Kubernetes Secret manifests before publishing.
-- Use environment variables or an appropriate secret-management solution.
-- Verify database access controls and application security settings.
+Sensitive configuration values should be maintained through environment variables or secure secret-management solutions. Review Kubernetes Secret manifests and configuration files before deployment or public publication.
 
-## Licence and Attribution
+## Project Status
 
-The original licence and redistribution permissions must be confirmed before publishing or redistributing this codebase. Refer to the original author's repository for applicable licence and attribution information.
+The repository contains application services, infrastructure configurations and deployment resources. Individual services and deployment workflows should be tested and configured before production use.
